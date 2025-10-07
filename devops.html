@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ 
+        
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps - Détail de la Formation</title>
+    
+    <style>
+       
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #dff8ec;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #dff8ec;
+            color: #127957;
+            font-family: 'Poppins', sans-serif ;
+          
+            text-align: center;
+            padding: 40px ;
+            
+    
+        }
+        .course-details img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    
+    
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+
+       
+         
+
+        
+        .box {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+      h2, h3 {
+    color: #0a57aa;
+}
+        
+
+        .box ul {
+            list-style-type: none;
+            padding: 0;
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .box ul li {
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #127957;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #127957;
+        }
+
+        footer {
+    text-align: center;
+    padding: 10px;
+    background: #343a40;
+    color: white;
+    margin-top: 0px;
+}
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+form fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+main label {
+    display: block;
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+main input {
+    width: calc(100% - 22px);
+    padding: 10px;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+main input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin-right: 10px;
+}
+
+main input[type="submit"] {
+    background-color: #127957;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+main input[type="submit"]:hover {
+    background-color: #127957;
+}
+
+main h4 {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+main a {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #fff;
+    background-color: #127957;
+    border-radius: 5px;
+    font-size: 1.2em;
+    transition: background-color 0.3s;
+}
+
+main a:hover {
+    background-color: #127957;
+}
+
+    </style>
+</head>
+<script>
+    function validateForm() {
+    const selectedFormations = document.querySelectorAll('input[name="formation"]:checked');
+    const dates = document.querySelectorAll('input[name="date"]');
+    const today = new Date();
+
+    
+    if (selectedFormations.length < 2 || selectedFormations.length > 3) {
+        alert("Veuillez choisir entre 2 et 3 formations.");
+        return false;
+    }
+
+   
+    for (let i = 0; i < selectedFormations.length; i++) {
+        const startDate = new Date(dates[i].value);
+        const oneWeekLater = new Date(today);
+        oneWeekLater.setDate(today.getDate() + 7);
+
+        if (i === 0 && startDate < oneWeekLater) {
+            alert("La première formation doit commencer au moins une semaine après aujourd'hui.");
+            return false;
+        }
+        if (i > 0) {
+            const previousEndDate = new Date(dates[i - 1].value);
+            previousEndDate.setDate(previousEndDate.getDate() + 2);
+            if (startDate < previousEndDate) {
+                alert("Les formations doivent être espacées d'au moins 2 jours.");
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+</script>
+<body>
+
+    <header>
+        <h1>Formation DevOps</h1>
+        <img src="C:\Users\lenovo\Desktop\Projet web\devops.png" alt="DevOps" class="course-image">
+        
+    </header>
+
+    <main>
+        <section class="course-details">
+           
+            <h2>DevOps - La culture de développement et d'opérations</h2>
+            <p>La formation DevOps couvre l'ensemble des pratiques et des outils permettant d'intégrer les équipes de développement et d'exploitation pour améliorer la collaboration et l'efficacité.</p>
+
+            <h3>Objectifs de la formation :</h3>
+            <ul>
+                <li>Apprendre à automatiser le processus de développement et de déploiement.</li>
+                <li>Utiliser des outils comme Docker, Kubernetes, et Jenkins.</li>
+                <li>Comprendre la gestion des versions et la surveillance des systèmes.</li>
+            </ul>
+
+            <h3>Durée :</h3>
+            <p>10 heures de cours en ligne + 5 heures de projet pratique.</p>
+
+            <h3>Prérequis :</h3>
+            <ul>
+                <li>Connaissances de base en développement logiciel.</li>
+                <li>Notions de base en administration des systèmes.</li>
+            </ul>
+            <form>
+                <fieldset>
+                    <legend>Inscription</legend>
+                    <label for="nomprenom">Nom et prénom :</label>
+                    <input type="text" name="nomprenom" required><br>
+        
+                    <label for="email">Email :</label>
+                    <input type="email" name="email" required><br>
+        
+                    <label  for="creneau">Veuillez sélectionner le créneau horaire approprié :</label> <br>
+                    <input type="radio" name="val" />Vendredi - Samedi (10h00 - 14h00) <br>
+                    <input type="radio" name="val" />Samedi - Dimanche (14h30 - 18h30) <br>
+                    <input type="radio" name="val" />Lundi - Mercredi (17h30 - 21h30) <br>
+        
+                    <label>Date de début :</label> <input type="date" /> <br>
+        
+                    <label>Date de fin :</label> <input type="date" /> <br>
+        
+                    <label for="paiement">Méthode de paiement : </label> <br>
+                    <input type="radio" name="paiement" />VISA <br>
+                    <input type="radio" name="paiement" />E-Dinar <br>
+        
+                    <label for="carte"> Numéro de carte :</label>
+                    <input type="number" name="carte" /> <br>
+                    <input type="submit" value="Soumettre">
+                </fieldset>
+            </form>
+        
+            
+            <a href="pageprincipale.html" class="btn">Retour aux formations</a>
+            
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Formations</p>
+    </footer>
+
+</body>
+</html>

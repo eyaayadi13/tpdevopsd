@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #dff8ec;
+    color: #333;
+}
+
+header {
+    background: #dff8ec;
+    color: #127957;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+main {
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+form fieldset {
+    border: 2px solid #ccc;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+form label {
+    display: block;
+    margin: 5px 0;
+}
+
+form input, form select {
+    width: 96%;
+    padding: 8px;
+    margin: 5px ;
+}
+form input[type="checkbox"] {
+    display: inline-block;
+    margin-right: 10px;  
+    padding: 10px;
+}
+button {
+    background: #127957;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #127957;
+}
+
+#recapitulatif {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background:#fff ;
+    color: #127957
+}

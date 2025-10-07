@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 1 - Détail de la Formation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #dff8ec;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #dff8ec;
+            color: #127957;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .course-details img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h2, h3 {
+            color: #0a57aa;
+        }
+
+        .box ul {
+            list-style-type: none;
+            padding: 0;
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .box ul li {
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #127957;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 18px;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #127957;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #343a40;
+            color: white;
+            margin-top: 0px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        form fieldset {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+        }
+
+        main label {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        main input {
+            width: calc(100% - 22px);
+            padding: 10px;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        main input[type="checkbox"] {
+            display: inline-block;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        main input[type="submit"] {
+            background-color: #127957;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        main input[type="submit"]:hover {
+            background-color: #127957;
+        }
+
+        main h4 {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        main a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #fff;
+            background-color: #127957;
+            border-radius: 5px;
+            font-size: 1.2em;
+            transition: background-color 0.3s;
+        }
+
+        main a:hover {
+            background-color: #127957;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Formation Web 1</h1>
+        <img src="C:\Users\lenovo\Desktop\Projet web\web1.jpg" alt="Web 1" class="course-image">
+    </header>
+
+    <main>
+        <section class="course-details">
+            <h2>Web 1 - Introduction à HTML, CSS et JavaScript</h2>
+            <p>La formation Web 1 vous initiera aux bases de la création de sites web interactifs, en explorant les langages HTML, CSS, et JavaScript.</p>
+
+            <h3>Objectifs de la formation :</h3>
+            <ul>
+                <li>Créer des pages web en utilisant HTML pour structurer le contenu.</li>
+                <li>Styliser les pages web avec CSS pour une meilleure apparence visuelle.</li>
+                <li>Ajouter de l'interactivité aux pages web avec JavaScript.</li>
+            </ul>
+
+            <h3>Durée :</h3>
+            <p>12 heures de cours en ligne + 6 heures de projet pratique.</p>
+
+            <h3>Prérequis :</h3>
+            <ul>
+                <li>Aucune connaissance préalable requise, formation idéale pour les débutants.</li>
+                <li>Ordinateur avec un éditeur de code (ex : VS Code).</li>
+            </ul>
+
+            <form>
+                <fieldset>
+                    <legend>Inscription</legend>
+                    <label for="nomprenom">Nom et prénom :</label>
+                    <input type="text" name="nomprenom" required><br>
+
+                    <label for="email">Email :</label>
+                    <input type="email" name="email" required><br>
+
+                    <label for="creneau">Veuillez sélectionner le créneau horaire approprié :</label><br>
+                    <input type="radio" name="val" />Vendredi - Samedi (10h00 - 14h00) <br>
+                    <input type="radio" name="val" />Samedi - Dimanche (14h30 - 18h30) <br>
+                    <input type="radio" name="val" />Lundi - Mercredi (17h30 - 21h30) <br>
+
+                    <label>Date de début :</label><input type="date" /><br>
+
+                    <label>Date de fin :</label><input type="date" /><br>
+
+                    <label for="paiement">Méthode de paiement :</label><br>
+                    <input type="radio" name="paiement" />VISA <br>
+                    <input type="radio" name="paiement" />E-Dinar <br>
+
+                    <label for="carte"> Numéro de carte :</label>
+                    <input type="number" name="carte" /><br>
+                    <input type="submit" value="Soumettre">
+                </fieldset>
+            </form>
+
+            <a href="pageprincipale.html" class="btn">Retour aux formations</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Formations</p>
+    </footer>
+
+</body>
+</html>

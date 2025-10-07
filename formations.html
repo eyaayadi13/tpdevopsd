@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formations Étudiants</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <h1>Inscription aux Formations</h1>
+    </header>
+    <main>
+        <form id="formationForm">
+            <fieldset>
+                <legend>Informations personnelles</legend>
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" required>
+                <label for="prenom">Prénom :</label>
+                <input type="text" id="prenom" required>
+                <label for="email">Email :</label>
+                <input type="email" id="email" required>
+                <label for="telephone">Numéro de téléphone :</label>
+                <input type="tel" id="telephone" required>
+                <label for="niveau">Niveau :</label>
+                <select id="niveau">
+                    <option value="Débutant">Débutant</option>
+                    <option value="Intermédiaire">Intermédiaire</option>
+                    <option value="Avancé">Avancé</option>
+                </select>
+            </fieldset>
+            <fieldset>
+                <legend>Choix des formations</legend>
+                <div>
+                    <input type="checkbox" name="formation" value="DevOps"> DevOps (Durée : 30h, Prix : 1000 DT)<br>
+                    <input type="checkbox" name="formation" value="Web1"> Développement Web Niveau 1 (Durée : 20h, Prix : 800 DT)<br>
+                    <input type="checkbox" name="formation" value="Web2"> Développement Web Niveau 2 (Durée : 20h, Prix : 900 DT)<br>
+                    <input type="checkbox" name="formation" value="DeepLearning"> Deep Learning (Durée : 40h, Prix : 1500 DT)<br>
+                    <input type="checkbox" name="formation" value="Python"> Python (Durée : 25h, Prix : 600 DT)<br>
+                </div>
+                <label>Date de début de la formation 1 :</label>
+                <input type="date" name="date" required>
+                <label>Date de début de la formation 2 :</label>
+                <input type="date" name="date">
+                <label>Date de début de la formation 3 :</label>
+                <input type="date" name="date">
+            </fieldset>
+            <button type="button" id="valider">Valider</button>
+        </form>
+        <section id="recapitulatif"></section>
+    </main>
+    <script>
+        document.getElementById("valider").addEventListener("click", function () {
+    const selectedFormations = document.querySelectorAll('input[name="formation"]:checked');
+    const dates = document.querySelectorAll('input[name="date"]');
+    const recapDiv = document.getElementById("recapitulatif");
+
+    
+    if (selectedFormations.length < 2 || selectedFormations.length > 3) {
+        alert("Veuillez choisir entre 2 et 3 formations.");
+        return;
+    }
+
+    
+    const today = new Date();
+    for (let i = 0; i < selectedFormations.length; i++) {
+        const startDate = new Date(dates[i].value);
+        if (i === 0 && startDate <= new Date(today.setDate(today.getDate() + 7))) {
+            alert("La première formation doit commencer au moins une semaine après aujourd'hui.");
+            return;
+        }
+        if (i > 0) {
+            const prevEndDate = new Date(dates[i - 1].value);
+            if (startDate <= new Date(prevEndDate.setDate(prevEndDate.getDate() + 2))) {
+                alert("Les formations doivent être espacées de 2 jours minimum.");
+                return;
+            }
+        }
+    }
+
+    
+    const prices = {
+        "DevOps": 1000,
+        "Web1": 800,
+        "Web2": 900,
+        "DeepLearning": 1500,
+        "Python": 600
+    };
+    let totalPrice = 0;
+    selectedFormations.forEach((formation) => {
+        totalPrice += prices[formation.value];
+    });
+
+    if (totalPrice > 1500) {
+        totalPrice *= 0.9;
+        alert("Une réduction de 10% a été appliquée.");
+    }
+
+    let recap = "<h2>Récapitulatif</h2>";
+    selectedFormations.forEach((formation, index) => {
+        recap += `<p>${formation.value} - Date de début : ${dates[index].value}</p>`;
+    });
+    recap += `<p><strong>Prix total : ${totalPrice.toFixed(2)} DT</strong></p>`;
+    recapDiv.innerHTML = recap;
+});
+
+    </script>>
+</body>
+</html>
